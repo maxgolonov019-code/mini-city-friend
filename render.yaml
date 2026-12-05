@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mini-city-online
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET
+        generateValue: true
+      - key: ACCOUNTS
+        sync: false
